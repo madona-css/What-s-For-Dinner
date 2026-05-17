@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <!--bootstrap css-->
+    <link href="./bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap"
+        rel="stylesheet">
+    <link href="./stylesheet.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-md bg-white navbar-light ">
+        <div class="container d-flex  justify-content-between align-items-center ">
+            <div>
+                <a class="navbar-brand d-flex align-items-center gap-1" href="#">
+                    <i class="fa-solid fa-utensils"></i>
+                    <div class="">
+                        <h1><b>What's For Dinner</b></h1>
+                        <h2>Your daily meal inspiration</h2>
+                    </div>
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse apse" id="navbarSupportedContent">
+                <div class="d-flex flex-column flex-md-row align-items-md-center  justify-content-start 
+                 justify-content-md-end gap-4 details">
+                    <button> <i class="fa-solid fa-bookmark bookmark"></i>
+                        <span>Saved Recipes</span></button>
+                    <button> <i class="fa-solid fa-clock-rotate-left clock"></i>
+                        <span>Recent</span>
+                    </button>
+
+                    <button class="bg-white"><i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </button>
+                    <button class="d-flex justify-content-start">
+                        <div class="profilePicture">
+                            <img src="./images/profilePicture.jpg">
+                        </div>
+                        <span>Profile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section class="hero p-0  ">
+        <div class="container-fluid  p-0">
+            <div class="row  g-0">
+                <div class="col-md-12 col-12 col-lg-5 p-0 mealPic position-relative">
+                    <img id="recipeImage" src="" alt="Delicious Food">
+                    <div class="d-flex justify-content-between align-items-center serving p-3 overlay">
+                        <div class="d-flex flex-column align-items-center">
+                            <i class="fa-solid fa-clock clock"></i>
+                            <span>Prep Time</span>
+                            <span id="prepTime"><b></b></span>
+                        </div>
+                        <div class="d-flex flex-column align-items-center">
+                            <i class="fa-solid fa-fire-burner fire"></i>
+                            <span>Cook Time</span>
+                            <span id="cookTime"><b></b></span>
+                        </div>
+                        <div class="d-flex flex-column align-items-center">
+                            <i class="fa-solid fa-users users"></i>
+                            <span>Servings</span>
+                            <span id="customerCount"><b></b></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-7 col-12 d-flex flex-column p-2 gap-4 rightSide">
+                    <div class="d-flex gap-3">
+                        <span class="easy" id="difficulty"></span>
+                        <span class="italian" id="category"></span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div class="d-flex flex-column mealName">
+                            <h3 id="mealName"></h3>
+                            <p id="mealDescription"></p>
+                        </div>
+                        <div class="d-flex gap-3 h5 share">
+                            <button><i class="fa-solid fa-bookmark"></i></button>
+                            <button><i class="fa-solid fa-share-nodes"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="content p-2">
+                        <div class="buttons d-flex scroll-x justify-content-center align-items-center gap-5 ">
+
+                            <button data-tab="Ingredients" class="tab-button active">
+                                <i class="fa-solid fa-list-check"> </i> Ingredients
+                            </button>
+                            <button data-tab="Instructions" class="tab-button">
+                                <i class="fa-solid fa-book-open"> </i> Instructions
+                            </button>
+                            <button data-tab="Nutrition" class="tab-button">
+                                <i class="fa-solid fa-chart-pie"> </i> Nutrition
+                            </button>
+                            <button data-tab="ChefsTips" class="tab-button">
+                                <i class="fa-solid fa-lightbulb"> </i> Chef's Tips
+                            </button>
+                        </div>
+                        <hr>
+
+                        <div id="Ingredients" class="tab-content active scrol">
+                            <div class="row">
+                                <div class="col-12">
+                                    <ul id="ingredientsList">
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="Instructions" class="tab-content scrol">
+                            <div class="row">
+                                <div class="col-12 ">
+                                    <ul id="instructionsList" class="d-flex">
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div id="Nutrition" class="tab-content scrol">
+                            <div class="row justify-content-between w-100 mx-auto">
+                                <div class="col-md-6  col-12">
+                                    <div class="d-flex justify-content-between calories">
+                                        <div>
+                                            <i class="fa-solid fa-fire "></i> Calories
+                                        </div>
+                                        <span id="calory"></span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between carb">
+                                        <div>
+                                            <i class="fa-solid fa-wheat-awn"></i> Carbohydrates
+                                        </div>
+                                        <span id="carbo"></span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between fiber">
+                                        <div>
+                                            <i class="fa-solid fa-seedling"></i> Fiber
+                                        </div>
+                                        <span id="fibers"></span>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-6  col-12">
+                                    <div class="d-flex justify-content-between protein">
+                                        <div>
+                                            <i class="fa-solid fa-dumbbell"></i> Protein
+                                        </div>
+                                        <span id="proteins"></span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between drop">
+                                        <div>
+                                            <i class="fa-solid fa-droplet"></i> Fat
+                                        </div>
+                                        <span id="fats"></span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between sodium">
+                                        <div>
+                                            <i class="fa-solid fa-cube"></i> Sodium
+                                        </div>
+                                        <span id="sodiums"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="ChefsTips" class="tab-content scrol position-relative">
+                            <div class="row" class="col-12">
+
+                                <ul id="tipsList">
+        
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="rate"><i class="fa-solid fa-star"></i> <span id="recipeRating"><b> 0 </b></span>
+                        </div>
+
+                        <button id="btn" class="try" onclick="showRandomRecipe()"><i class="fa-solid fa-spinner"></i>Try
+                            Another Recipe</button>
+                    </div>
+
+                </div>
+            </div>
+
+    </section>
+
+
+    <script src="./bootstrap.bundle.min.js"></script>
+
+    <script>
+        let buttons = document.querySelectorAll(".tab-button");
+        let contents = document.querySelectorAll(".tab-content");
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+
+
+                buttons.forEach(b => b.classList.remove("active"));
+
+                btn.classList.add("active");
+
+
+                let target = btn.dataset.tab;
+
+                contents.forEach(c => c.classList.remove("active"));
+                document.getElementById(target).classList.add("active");
+
+            });
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>
